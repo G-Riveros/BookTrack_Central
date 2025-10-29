@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -118,6 +119,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Production settings
+import os
+ALLOWED_HOSTS = ['*']  # Configure this in Elastic Beanstalk environment
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-$mqlgw5uk_bx3&09nx7)^$ya39629$05+(+p1eo3o9_mq_2f$f')
+DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
