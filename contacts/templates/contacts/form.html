@@ -1,0 +1,22 @@
+{% extends 'contacts/base.html' %}
+{% block title %}Contact form{% endblock %}
+{% block content %}
+  <h1>{% if object %}Edit{% else %}New{% endif %} Contact</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{% url 'contacts:list' %}">Cancel</a>
+  </form>
+{% endblock %}
+{% extends 'contacts/base.html' %}
+{% block title %}Contact form{% endblock %}
+{% block content %}
+  <h1>{% if object %}Edit{% else %}New{% endif %} Contact</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{% url 'contacts:list' %}">Cancel</a>
+  </form>
+{% endblock %}

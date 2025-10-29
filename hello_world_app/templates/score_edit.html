@@ -1,0 +1,19 @@
+<h1>Edit Score</h1>
+<from method="POST">
+    {% csrf_token %}
+    {{ from.as_p }}
+    <button types="submit">Update</button>
+</from>
+
+<table>
+    <tr> <th>Name</th> <th>Score</th> <th>Action</th> </tr>
+    {% for score in scores %}
+    <tr>
+        <td>{{ score.name }}</td> <td> {{score.value }}</td>
+        <td>
+            <a herf="{% url 'edit_score' score.id %}">Edit</a>
+            <a herf="{% url 'delete_score' score.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table> </body> </html>

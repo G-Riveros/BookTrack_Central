@@ -1,0 +1,5 @@
+Django>=4.2,<6
+gunicorn
+whitenoise
+# Optional (uncomment if you switch to PostgreSQL)
+# psycopg2-binary
