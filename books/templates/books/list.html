@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Books</title>
+  </head>
+  <body>
+    <h1>Book collection</h1>
+    <p><a href="{% url 'books:add' %}">Add new book</a></p>
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+        <tr>
+          <td><a href="{% url 'books:detail' book.pk %}">{{ book.title }}</a></td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.location_identifier }}</td>
+          <td>{% if book.is_checked_out %}Checked out{% else %}Available{% endif %}</td>
+          <td>
+            <a href="{% url 'books:edit' book.pk %}">Edit</a> |
+            <a href="{% url 'books:delete' book.pk %}">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No books yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

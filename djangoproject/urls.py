@@ -22,5 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', hello), 
     path('', include('hello_world_app.urls')),
-    path('contacts/', include('contacts.urls')),
+    path('', include('contacts.urls')),
+    path('books/', include('books.urls')),
 ]   
